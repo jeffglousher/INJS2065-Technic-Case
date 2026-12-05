@@ -2,6 +2,8 @@
 
 A printable clamshell that holds an INJS2065 servo in a Technic build. Two retaining clips close the housing, and a bearing-supported output hub connects the servo shaft to a Technic cross socket.
 
+[Editable Limo CAD model](cad/current.limo) · [Print files](#print-files) · [Assembly guide](docs/assembly.md) · [Release validation](docs/validation.md)
+
 **Start with the [single-plate PETG coupon set](print/retention/coupons-complete.3mf).**
 It includes three clips and their three receiver rails in one color. The new tool-released latch needs printed
 fit and load testing. Follow the [test instructions and print files](docs/retention-trial.md)
@@ -65,11 +67,15 @@ The last print fit reasonably, but its clips slid in loosely. The new latch
 adds a defined spring tongue and retaining shoulder. Both versions use continuous
 end-wall toolpaths; physical acceptance of the new latch is pending.
 
-## Control print plate
+## Print files
 
-![Five PETG parts on the reviewed Bambu print plate](docs/images/print-plate.png)
+All projects use **Bambu X2D, a 0.4 mm main nozzle, textured PEI and one color of Bambu PETG Basic**. The full plates print by object without supports, brims or skirts. Purchased hardware is listed above.
 
-The current project uses **Bambu X2D, a 0.4 mm nozzle and Bambu PETG Basic**, printing by object without supports, brims or skirts. Native slicing estimates **3 h 25 min and 22.49 g**.
+- [Full holder with original clips](print/servo-holder.3mf), about 3 h 25 min and 22.49 g. The original clip fit is the control for the retention trial.
+- [Full holder with experimental latch A](print/retention/holder-latch-A.3mf), about 3 h 26 min and 22.36 g. Test the coupons before printing this version.
+- [Single-plate retention test](print/retention/coupons-complete.3mf), about 2 h 4 min and 10.99 g. Includes three receiver rails with brims and three clips.
+
+![Bambu Studio toolpath preview of all five full latch A parts](docs/images/holder-latch-a-sliced.jpg)
 
 Print the [retention coupons](docs/retention-trial.md) first. If a coupon passes,
 test the corresponding complete housing for clip retention, end finish, hub
@@ -78,9 +84,15 @@ engagement, bearing rotation and loaded operation before putting it into service
 ## Make your own
 
 - [Retention trial: print files, part identification and test procedure](docs/retention-trial.md)
-- [Editable Limo CAD latch model](design/retention/latch.limo)
-- [Editable Limo CAD control model](design/current.limo)
+- [Editable Limo CAD latch model](cad/retention/latch.limo)
+- [Editable Limo CAD control model](cad/current.limo)
 - [Bambu Studio control project — all five parts](print/servo-holder.3mf)
-- [Control model JSON](design/current.model.json)
+- [Control model JSON](cad/current.model.json)
 
-[Assembly notes](docs/assembly.md) · [Design and print workflow](docs/workflow.md) · [Dimensions and fit](DESIGN.md) · [Validation](docs/validation.json)
+[Design and print workflow](docs/workflow.md) · [Dimensions and fit](DESIGN.md) · [Sources](REFERENCES.md)
+
+## Use GitHub Actions
+
+The **Print release check** workflow verifies the editable CAD, reopenable 3MFs and [validation notes](docs/validation.md) against the recorded Git blobs. After validating a change, stage `cad/`, `print/` and `docs/validation.md`, run `cargo run --locked -- record`, then stage `docs/release-files.txt` and run `cargo run --locked -- check`. A stale GitHub check also offers a proposed record as a workflow artifact. Review it against the files you tested before committing it.
+
+This project follows the [Limo CAD print project starter](https://github.com/jeffglousher/garden-auger-technic/tree/22b069a1848a3e78908410604920a8c55294cb16/templates/limo-print-project). Model license selection is pending.

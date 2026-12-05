@@ -397,10 +397,9 @@
   ],
   "print_run": {
     "date": "2026-11-16",
-    "printer": "Bambu Pizza",
+    "printer_model": "Bambu Lab X2D",
     "material": "PETG",
     "color": "green",
-    "ams_slot": "A4",
     "single_plate": true,
     "object_count": 6,
     "bed_leveling": "On",

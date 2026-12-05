@@ -77,10 +77,10 @@ def audit_project():
     check(len(evidence['parts']) == 5, 'Expected five mesh reference records')
     path = ROOT / evidence['project']
     check(sha(path) == evidence['project_sha256'], 'Print-project hash differs')
-    check(sha(ROOT / 'design/current.model.json') == evidence['model_sha256'], 'Editable model hash differs')
-    check(sha(ROOT / 'design/current.limo') == evidence['native_model_sha256'], 'Native model hash differs')
-    with zipfile.ZipFile(ROOT / 'design/current.limo') as saved:
-        check(json.loads(saved.read('model.json')) == json.loads((ROOT / 'design/current.model.json').read_text()),
+    check(sha(ROOT / 'cad/current.model.json') == evidence['model_sha256'], 'Editable model hash differs')
+    check(sha(ROOT / 'cad/current.limo') == evidence['native_model_sha256'], 'Native model hash differs')
+    with zipfile.ZipFile(ROOT / 'cad/current.limo') as saved:
+        check(json.loads(saved.read('model.json')) == json.loads((ROOT / 'cad/current.model.json').read_text()),
               'Saved native model and JSON differ')
     with zipfile.ZipFile(path) as z:
         check(z.testzip() is None, 'Damaged 3MF archive')

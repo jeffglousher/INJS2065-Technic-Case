@@ -26,7 +26,7 @@ established a printing defect. The two slotted clips are deliberate A/B variants
 The unmodified clip is the control, not a proposed retention fix. None is accepted
 until tested with its matching receiver.
 
-The complete single-color green PETG plate was started on Bambu Pizza on
+The complete single-color green PETG plate was started on an X2D on
 2026-11-16, with bed leveling and fresh flow calibration enabled. Desktop
 submission estimated 10.97 g / about 2 h 4 min; physical fit remains unaccepted.
 
@@ -131,8 +131,8 @@ Servicing may require removal from the Technic mounting before tool release.
 
 ## Editable source and checks
 
-Open [latch.limo](../design/retention/latch.limo) in Limo CAD; its matching
-[model JSON](../design/retention/latch.model.json) preserves the full assembly and
+Open [latch.limo](../cad/retention/latch.limo) in Limo CAD; its matching
+[model JSON](../cad/retention/latch.model.json) preserves the full assembly and
 both modified clips. The current model and print project remain the control.
 The original rounded detents remain, but acceptance must come from the new catch.
 
