@@ -22,7 +22,7 @@ r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)
 scene = json.loads((ROOT / 'local/readme-gallery-scene.json').read_text())
 proof = json.loads((ROOT / 'local/readme-gallery-proof.json').read_text())
-model = json.loads((ROOT / 'design/current.model.json').read_text())
+model = json.loads((ROOT / 'cad/current.model.json').read_text())
 candidate = ROOT / 'print/servo-holder.3mf'
 receipt = json.loads((ROOT / 'docs/validation.json').read_text())
 sha = lambda raw: hashlib.sha256(raw).hexdigest()
@@ -30,7 +30,7 @@ assert sha(candidate.read_bytes()) == receipt['project_sha256']
 native = {b['id']: b for b in scene['bodies']}
 reference = json.loads((ROOT / 'docs/model-reference.json').read_text())
 assert sha((ROOT/'local/readme-gallery-scene.json').read_bytes()) == proof['scene_sha256']
-assert proof['model_sha256'] == reference['canonicalModelSha256'] == sha((ROOT/'design/current.model.json').read_bytes())
+assert proof['model_sha256'] == reference['canonicalModelSha256'] == sha((ROOT/'cad/current.model.json').read_bytes())
 assert proof['hardware_mesh_sha256'] == {str(b['id']):b['meshSha256'] for b in reference['bodies'] if b['id'] in (1,53)}
 for bid in (1,53):
     assert bid in native
@@ -150,7 +150,7 @@ frames=frames[-3:]+frames[:-3]  # Start on the clip side; preserve the continuou
 frames[0].save(OUT/'turntable.gif',save_all=True,append_images=frames[1:],duration=160,loop=0,disposal=2)
 print('Rendered turntable.gif',flush=True)
 subprocess.run([sys.executable,str(ROOT/'tools/render-print-plate.py')],check=True)
-manifest={'model_sha256':sha((ROOT/'design/current.model.json').read_bytes()),
+manifest={'model_sha256':sha((ROOT/'cad/current.model.json').read_bytes()),
           'print_project':str(candidate.relative_to(ROOT)).replace('\\','/'),
           'print_project_sha256':sha(candidate.read_bytes()),'printable_mesh_sha256':mesh_hashes,
           'hardware_source':'Native reference bodies 1 and 53, checked against docs/model-reference.json',

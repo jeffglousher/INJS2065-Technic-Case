@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { Client, cadExecutable } from './mcp-client.mjs';
 
 const base = new URL('../', import.meta.url);
-const source = await fs.readFile(new URL('design/current.model.json', base));
+const source = await fs.readFile(new URL('cad/current.model.json', base));
 const reference = JSON.parse(await fs.readFile(new URL('docs/model-reference.json', base)));
 assert.equal(crypto.createHash('sha256').update(source).digest('hex'), reference.canonicalModelSha256);
 const client = new Client(cadExecutable(), 180000);

@@ -7,7 +7,7 @@ import {Client, cadExecutable} from './mcp-client.mjs';
 const root = new URL('../', import.meta.url);
 const read = path => fs.readFile(new URL(path, root), 'utf8');
 const write = (path, value) => fs.writeFile(new URL(path, root), typeof value === 'string' ? value : JSON.stringify(value));
-const source = await read('design/current.model.json');
+const source = await read('cad/current.model.json');
 const controlEvidence=JSON.parse(await read('docs/validation.json'));
 assert.equal(crypto.createHash('sha256').update(source).digest('hex'),controlEvidence.model_sha256,
   'Control model changed; qualify it before generating another trial');
@@ -95,8 +95,8 @@ try {
     await write(`local/retention/${label}-full-scene.json`,scene);
     await exportMesh(`local/retention/${label}-full.3mf`,[8,18,173,267,54]);
     if(label==='A') {
-      await fs.mkdir(new URL('design/retention/',root),{recursive:true});
-      await write('design/retention/latch.model.json',JSON.stringify(full,null,2)+'\n');
+      await fs.mkdir(new URL('cad/retention/',root),{recursive:true});
+      await write('cad/retention/latch.model.json',JSON.stringify(full,null,2)+'\n');
     }
     // Keep the entire +Y rail at its original XYZ and both original registration
     // features. These are fit-screening coupons, not a stiffness-equivalent assembly.

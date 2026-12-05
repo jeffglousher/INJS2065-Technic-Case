@@ -7,8 +7,8 @@ remain the control design.
 
 ## Files to open
 
-Open [current.limo](../design/current.limo) in Limo CAD for the editable design.
-Its matching [model JSON](../design/current.model.json) contains 374 features and
+Open [current.limo](../cad/current.limo) in Limo CAD for the editable design.
+Its matching [model JSON](../cad/current.model.json) contains 374 features and
 seven bodies. The saved views include **Assembled ISO**, **Exploded assembly**
 and **PETG print by object**.
 

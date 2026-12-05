@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /local/
+/.build/
+/target/
+*.gcode
+*.gcode.3mf
+.env
+.env.*

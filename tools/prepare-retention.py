@@ -191,11 +191,11 @@ for i,bid in enumerate((8,18,173,267,54),1):
     candidate.append((['Lower clamshell','Experimental upper','Latch A +Y','Latch A -Y','Output hub'][i-1],mesh,i,[(50,55),(50,175),(150,55),(150,175),(220,115)][i-1]))
 fullchecks=project(OUT/'holder-latch-A.3mf',candidate)
 
-model_path=ROOT/'design/retention/latch.model.json'
-with zipfile.ZipFile(ROOT/'design/current.limo') as z:manifest=json.loads(z.read('manifest.json'))
+model_path=ROOT/'cad/retention/latch.model.json'
+with zipfile.ZipFile(ROOT/'cad/current.limo') as z:manifest=json.loads(z.read('manifest.json'))
 manifest['model_schema_version']=json.loads(model_path.read_text())['schema_version']
 manifest['saved_at']=datetime.now(timezone.utc).isoformat()
-with zipfile.ZipFile(ROOT/'design/retention/latch.limo','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(ROOT/'cad/retention/latch.limo','w',zipfile.ZIP_DEFLATED) as z:
     z.writestr('manifest.json',json.dumps(manifest,indent=2));z.writestr('model.json',model_path.read_bytes())
 
 def rendering(mesh):
@@ -216,8 +216,8 @@ for title,subset,color in [('Receiver plate',rows[:3],render.TEAL),('Clip plate:
     plates.append(render.render(parts,title,(1,-1,2),(720,720)))
 render.pair(*plates,images/'retention-coupons.png')
 
-evidence={'status':'experimental; physical fit and retention unaccepted','source_model_sha256':sha(ROOT/'design/current.model.json'),
- 'candidate_model_sha256':sha(model_path),'candidate_archive_sha256':sha(ROOT/'design/retention/latch.limo'),
+evidence={'status':'experimental; physical fit and retention unaccepted','source_model_sha256':sha(ROOT/'cad/current.model.json'),
+ 'candidate_model_sha256':sha(model_path),'candidate_archive_sha256':sha(ROOT/'cad/retention/latch.limo'),
  'replay_comparison':replay,'seated_contacts':contacts,
  'hook_withdrawal_0_25_mm_overlap_mm3':blocked,'hook_release_probe':release,
  'release_probe_note':'Rigid translation of isolated hook end by -0.5 Z; does not predict beam deflection, force, strain, fatigue or lifetime.',
