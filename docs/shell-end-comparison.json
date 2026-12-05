@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-05",
+  "measurement": "Continuous straight outer-wall extrusion centerline intervals on the upper shell",
+  "units": "mm",
+  "layer_z": 2.0,
+  "x_stations": [30.21, 69.79],
+  "x_tolerance": 0.02,
+  "prior_modifier_slice": {
+    "bambu_studio_version": "2.8.2.61",
+    "gcode_sha256": "ba111edc8337fb802bc7409fdff6b9c4721b40d7e05edd1c92ff07f145e9655b",
+    "y_intervals_at_each_station": [[163.21, 169.59], [170.01, 179.99], [180.41, 186.79]]
+  },
+  "full_latch_a_slice": {
+    "project": "print/retention/holder-latch-A.3mf",
+    "bambu_studio_version": "2.9.2.62",
+    "gcode_sha256": "ba234a14b6648a72aa961fa9171ced97066e5052493b7ea27d73626ca5e8f003",
+    "y_intervals_at_each_station": [[163.21, 186.79]]
+  }
+}

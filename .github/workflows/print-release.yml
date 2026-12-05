@@ -21,7 +21,6 @@ jobs:
         run: cargo build --offline --locked
       - name: Check the committed release record
         id: check
-        if: ${{ hashFiles('cad/**', 'print/**', 'docs/release-files.txt') != '' }}
         run: cargo run --offline --locked -- check
       - name: Prepare an updated release record
         id: record

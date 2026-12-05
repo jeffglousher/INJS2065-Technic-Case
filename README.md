@@ -72,7 +72,7 @@ end-wall toolpaths; physical acceptance of the new latch is pending.
 All projects use **Bambu X2D, a 0.4 mm main nozzle, textured PEI and one color of Bambu PETG Basic**. The full plates print by object without supports, brims or skirts. Purchased hardware is listed above.
 
 - [Full holder with original clips](print/servo-holder.3mf), about 3 h 25 min and 22.49 g. The original clip fit is the control for the retention trial.
-- [Full holder with experimental latch A](print/retention/holder-latch-A.3mf), about 3 h 26 min and 22.36 g. Test the coupons before printing this version.
+- [Full holder with experimental latch A](print/retention/holder-latch-A.3mf), about 3 h 27 min and 22.36 g. Test the coupons before printing this version.
 - [Single-plate retention test](print/retention/coupons-complete.3mf), about 2 h 4 min and 10.99 g. Includes three receiver rails with brims and three clips.
 
 ![Bambu Studio toolpath preview of all five full latch A parts](docs/images/holder-latch-a-sliced.jpg)
@@ -93,6 +93,6 @@ engagement, bearing rotation and loaded operation before putting it into service
 
 ## Use GitHub Actions
 
-The **Print release check** workflow verifies the editable CAD, reopenable 3MFs and [validation notes](docs/validation.md) against the recorded Git blobs. After validating a change, stage `cad/`, `print/` and `docs/validation.md`, run `cargo run --locked -- record`, then stage `docs/release-files.txt` and run `cargo run --locked -- check`. A stale GitHub check also offers a proposed record as a workflow artifact. Review it against the files you tested before committing it.
+The **Print release check** workflow compares the staged files in `cad/` and `print/` and the [validation notes and linked receipts](docs/validation.md) with the recorded Git blob IDs. Use Limo CAD and Bambu Studio to validate the affected models and plates before updating the record. After validating a change, stage the CAD, print and validation files, run `cargo run --locked -- record`, then stage `docs/release-files.txt` and run `cargo run --locked -- check`. A stale GitHub check also offers a proposed record as a workflow artifact. Review it against the files you tested before committing it.
 
 This project follows the [Limo CAD print project starter](https://github.com/jeffglousher/garden-auger-technic/tree/22b069a1848a3e78908410604920a8c55294cb16/templates/limo-print-project). Model license selection is pending.

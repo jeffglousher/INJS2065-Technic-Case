@@ -394,20 +394,5 @@
       ],
       "extrusion_center_distance_mm": 0.5099999999999909
     }
-  ],
-  "print_run": {
-    "date": "2026-11-16",
-    "printer_model": "Bambu Lab X2D",
-    "material": "PETG",
-    "color": "green",
-    "single_plate": true,
-    "object_count": 6,
-    "bed_leveling": "On",
-    "flow_dynamics_calibration": "On",
-    "timelapse": "Off",
-    "desktop_estimate_g": 10.97,
-    "desktop_estimate_seconds": 7415,
-    "observed_state": "Homing toolhead; layer 0/523; bed heating to 70 C",
-    "physical_fit_accepted": false
-  }
+  ]
 }
