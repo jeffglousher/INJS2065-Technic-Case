@@ -1,7 +1,7 @@
 # Printed retention trial
 
 **Print the coupons first. The latch is experimental and has not been physically
-accepted.** The last clips slid into place without a snap and remained loose.
+accepted.** The original clips slid into place without a snap and remained loose.
 
 Open [coupons-complete.3mf](../print/retention/coupons-complete.3mf) in Bambu Studio:
 **all six pieces on one plate, one color of Bambu PETG Basic**. Original part
@@ -28,7 +28,9 @@ until tested with its matching receiver.
 
 The complete single-color green PETG plate was started on an X2D on
 2026-11-16, with bed leveling and fresh flow calibration enabled. Desktop
-submission estimated 10.97 g / about 2 h 4 min; physical fit remains unaccepted.
+submission estimated 10.97 g / about 2 h 4 min. The observation ended during
+homing and bed heating, so physical fit remains unconfirmed.
+[Print-start receipt](https://github.com/jeffglousher/INJS2065-Technic-Case/blob/414f953445be488578da5517a0c2c8aab38648dc/docs/retention-complete-validation.json#L398-L413)
 
 ## What changed
 
