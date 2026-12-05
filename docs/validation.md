@@ -20,7 +20,7 @@ All five 3MFs were sliced in Bambu Studio 2.9.2.62 for an X2D with a 0.4 mm main
 | [Receiver-only coupons](../print/retention/coupons-receivers.3mf) | Shared lower rail and two upper rails | 1 h 48 min, 8.65 g | Three footprints, 2 mm outside brims |
 | [Clip-only coupons](../print/retention/coupons-clips.3mf) | Original clip and latch A/B clips | 22 min, 2.34 g | Three footprints, no brims |
 
-The release check uses command-line slice estimates. The desktop preview of the full latch A plate shows 3 h 28 min and 22.35 g. The files use the same nominal geometry and saved process settings. [Bambu Studio preview](images/holder-latch-a-sliced.jpg)
+The table uses estimates from Bambu Studio's command-line slicer. The desktop preview of the full latch A plate shows 3 h 28 min and 22.35 g. The files use the same nominal geometry and saved process settings. [Bambu Studio preview](images/holder-latch-a-sliced.jpg)
 
 ### Shell ends
 

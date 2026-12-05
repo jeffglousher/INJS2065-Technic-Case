@@ -93,6 +93,6 @@ engagement, bearing rotation and loaded operation before putting it into service
 
 ## Use GitHub Actions
 
-The **Print release check** workflow verifies the editable CAD, reopenable 3MFs and [validation notes](docs/validation.md) against the recorded Git blobs. After validating a change, stage `cad/`, `print/` and `docs/validation.md`, run `cargo run --locked -- record`, then stage `docs/release-files.txt` and run `cargo run --locked -- check`. A stale GitHub check also offers a proposed record as a workflow artifact. Review it against the files you tested before committing it.
+The **Print release check** workflow compares the staged files in `cad/` and `print/` and the [validation notes](docs/validation.md) with the recorded Git blob IDs. Use Limo CAD and Bambu Studio to validate the affected models and plates before updating the record. After validating a change, stage `cad/`, `print/` and `docs/validation.md`, run `cargo run --locked -- record`, then stage `docs/release-files.txt` and run `cargo run --locked -- check`. A stale GitHub check also offers a proposed record as a workflow artifact. Review it against the files you tested before committing it.
 
 This project follows the [Limo CAD print project starter](https://github.com/jeffglousher/garden-auger-technic/tree/22b069a1848a3e78908410604920a8c55294cb16/templates/limo-print-project). Model license selection is pending.

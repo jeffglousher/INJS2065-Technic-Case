@@ -28,7 +28,7 @@ fn files(command: &[&str]) -> Result<String> {
 
 fn snapshot() -> Result<String> {
     if !git(&["rev-parse", "--show-prefix"])?.trim().is_empty() {
-        return Err("Run this from the root of a new Git repository for your model.".into());
+        return Err("Run this from the root of the print project Git repository.".into());
     }
 
     let unstaged = files(&["diff", "--name-only", "-z"])?;
@@ -56,11 +56,7 @@ fn snapshot() -> Result<String> {
         }
         let model = lower.starts_with("cad/") && lower.ends_with(".limo");
         let project = lower.starts_with("print/") && lower.ends_with(".3mf");
-        let mesh = lower.starts_with("print/parts/") && lower.ends_with(".stl");
         let notes = path == NOTES;
-        if !(model || project || mesh || notes) {
-            continue;
-        }
 
         let mut fields = metadata.split(' ');
         let mode = fields.next();
@@ -81,9 +77,7 @@ fn snapshot() -> Result<String> {
     }
 
     if !(has_model && has_3mf && has_notes) {
-        return Err(
-            "Stage a .limo in cad/, a reopenable .3mf in print/ and docs/validation.md.".into(),
-        );
+        return Err("Stage a .limo in cad/, a .3mf in print/ and docs/validation.md.".into());
     }
     Ok(record)
 }
