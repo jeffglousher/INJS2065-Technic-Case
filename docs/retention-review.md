@@ -5,7 +5,7 @@ It did not accept printed retention, strength or service life. No supported defe
 justified changing the mating geometry before testing the complete coupon set.
 
 The combined project preserves the validated source meshes, all original print
-orientations and object layer bands. Fresh Bambu Studio 2.9.1 slices report six
+orientations and object layer bands. The November Bambu Studio slices report six
 objects, one PETG filament, zero color changes and no clearance warnings. Maximum
 mesh height is 24.45 mm, below the saved 32.8 mm rod-clearance height. The native
 sequential clearance check also passes. All three receivers retain 2 mm brims;

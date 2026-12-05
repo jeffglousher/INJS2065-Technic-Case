@@ -7,7 +7,7 @@ Open [coupons-complete.3mf](../print/retention/coupons-complete.3mf) in Bambu St
 **all six pieces on one plate, one color of Bambu PETG Basic**. Original part
 orientations, dimensions and build Z coordinates remain. No purchased hardware is added.
 
-Native Bambu Studio 2.9.1 slicing estimates **10.99 g / about 2 h 4 min** for the
+The saved Bambu Studio slice receipt estimates **10.99 g / about 2 h 4 min** for the
 complete coupon plate, with zero filament changes and no clearance warnings.
 Print by object preserves the original shell detail bands and clip layer phase.
 Actual consumption and runtime may differ. The complete A holder estimates

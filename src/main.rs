@@ -5,7 +5,15 @@ use std::process::{Command, ExitCode};
 
 const NOTES: &str = "docs/validation.md";
 const RECORD: &str = "docs/release-files.txt";
-const INPUTS: [&str; 3] = ["cad/", "print/", NOTES];
+const INPUTS: [&str; 7] = [
+    "cad/",
+    "print/",
+    NOTES,
+    "docs/validation.json",
+    "docs/retention-validation.json",
+    "docs/retention-complete-validation.json",
+    "docs/shell-end-comparison.json",
+];
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
